@@ -10,6 +10,8 @@ public class Evento {
 
     int mesMinimo;
     boolean repetible;
+    
+    boolean yaOcurrio = false;
 
     String imagen;
     String sonido;

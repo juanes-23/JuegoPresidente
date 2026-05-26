@@ -10,14 +10,11 @@ public class VentanaJuego extends JFrame {
     private JPanel panelSeleccion;
     private JPanel panelJuego;
 
-    public JComboBox<String> selectorPais;
-
-    public String presidenteSeleccionado =
-            "Gustavo Petro";
+    private JTextField txtPais;
+private JTextField txtPresidente;
 
     private JLabel lblTitulo;
     private JLabel lblTurno;
-    private JLabel lblInfoPais;
 
     private JTextArea txtDescripcion;
 
@@ -125,7 +122,7 @@ public class VentanaJuego extends JFrame {
 
         JLabel tituloSeleccion =
                 new JLabel(
-                        "NUEVA PARTIDA"
+                        "."
                 );
 
         tituloSeleccion.setBounds(
@@ -147,286 +144,105 @@ public class VentanaJuego extends JFrame {
                 tituloSeleccion
         );
 
-        JLabel lblPais =
-                new JLabel(
-                        "SELECCIONA UN PAÍS"
-                );
-
-        lblPais.setBounds(
-                100,
-                140,
-                400,
-                40
-        );
-
-        lblPais.setForeground(
-                Color.WHITE
-        );
-
-        lblPais.setFont(
-                new Font(
-                        "Arial",
-                        Font.BOLD,
-                        28
-                )
-        );
-
-        panelSeleccion.add(
-                lblPais
-        );
-
-        String[] paises = {
-                "Colombia",
-                "Estados Unidos",
-                "Brasil",
-                "Japón"
-        };
-
-        selectorPais =
-                new JComboBox<>(paises);
-
-        selectorPais.setBounds(
-                100,
-                200,
-                350,
-                50
-        );
-
-        selectorPais.setFont(
-                new Font(
-                        "Arial",
-                        Font.BOLD,
-                        22
-                )
-        );
-
-        panelSeleccion.add(
-                selectorPais
-        );
-
         // =================================================
-        // INFO PAIS
-        // =================================================
+// NOMBRE DEL PAÍS
+// =================================================
 
-        lblInfoPais =
-                new JLabel();
-
-        lblInfoPais.setBounds(
-                100,
-                300,
-                450,
-                250
+JLabel lblPais =
+        new JLabel(
+                "NOMBRE DEL PAÍS"
         );
 
-        lblInfoPais.setForeground(
-                Color.WHITE
+lblPais.setBounds(
+        100,
+        180,
+        400,
+        40
+);
+
+lblPais.setForeground(
+        Color.WHITE
+);
+
+lblPais.setFont(
+        new Font(
+                "Arial",
+                Font.BOLD,
+                28
+        )
+);
+
+panelSeleccion.add(lblPais);
+
+txtPais =
+        new JTextField();
+
+txtPais.setBounds(
+        100,
+        240,
+        400,
+        50
+);
+
+txtPais.setFont(
+        new Font(
+                "Arial",
+                Font.BOLD,
+                24
+        )
+);
+
+panelSeleccion.add(txtPais);
+
+// =================================================
+// NOMBRE PRESIDENTE
+// =================================================
+
+JLabel lblPresidente =
+        new JLabel(
+                "NOMBRE DEL PRESIDENTE"
         );
 
-        lblInfoPais.setFont(
-                new Font(
-                        "Arial",
-                        Font.BOLD,
-                        22
-                )
-        );
+lblPresidente.setBounds(
+        100,
+        340,
+        500,
+        40
+);
 
-        panelSeleccion.add(
-                lblInfoPais
-        );
+lblPresidente.setForeground(
+        Color.WHITE
+);
 
-        actualizarSeleccion();
+lblPresidente.setFont(
+        new Font(
+                "Arial",
+                Font.BOLD,
+                28
+        )
+);
 
-        selectorPais.addActionListener(e -> {
+panelSeleccion.add(lblPresidente);
 
-            actualizarSeleccion();
+txtPresidente =
+        new JTextField();
 
-        });
+txtPresidente.setBounds(
+        100,
+        400,
+        400,
+        50
+);
 
-        // =================================================
-        // TITULO PRESIDENTES
-        // =================================================
+txtPresidente.setFont(
+        new Font(
+                "Arial",
+                Font.BOLD,
+                24
+        )
+);
 
-        JLabel lblPresidente =
-                new JLabel(
-                        "SELECCIONA PRESIDENTE"
-                );
-
-        lblPresidente.setBounds(
-                760,
-                100,
-                500,
-                40
-        );
-
-        lblPresidente.setForeground(
-                Color.WHITE
-        );
-
-        lblPresidente.setFont(
-                new Font(
-                        "Arial",
-                        Font.BOLD,
-                        28
-                )
-        );
-
-        panelSeleccion.add(
-                lblPresidente
-        );
-
-        // =================================================
-        // PANEL PRESIDENTES
-        // =================================================
-
-        JPanel panelPresidentes =
-                new JPanel();
-
-        panelPresidentes.setLayout(
-                new GridLayout(
-                        2,
-                        2,
-                        25,
-                        25
-                )
-        );
-
-        panelPresidentes.setOpaque(false);
-
-        panelPresidentes.setBounds(
-                650,
-                160,
-                600,
-                420
-        );
-
-        panelSeleccion.add(
-                panelPresidentes
-        );
-
-        JButton btnPetro =
-                crearTarjetaPresidente(
-                        "GUSTAVO PETRO",
-                        "Economía +5\nAmbiente +15\nPopularidad +10"
-                );
-
-        JButton btnTrump =
-                crearTarjetaPresidente(
-                        "DONALD TRUMP",
-                        "Economía +20\nMilitar +15\nAmbiente -20"
-                );
-
-        JButton btnLula =
-                crearTarjetaPresidente(
-                        "LULA DA SILVA",
-                        "Popularidad +20\nAmbiente +10"
-                );
-
-        JButton btnBolivar =
-                crearTarjetaPresidente(
-                        "SIMÓN BOLÍVAR",
-                        "Militar +25\nEconomía -10"
-                );
-
-        panelPresidentes.add(btnPetro);
-        panelPresidentes.add(btnTrump);
-        panelPresidentes.add(btnLula);
-        panelPresidentes.add(btnBolivar);
-
-        // =================================================
-        // VALIDACION PRESIDENTES
-        // =================================================
-
-        btnPetro.addActionListener(e -> {
-
-            String pais =
-                    selectorPais
-                            .getSelectedItem()
-                            .toString();
-
-            if(pais.equals("Colombia")) {
-
-                presidenteSeleccionado =
-                        "Gustavo Petro";
-
-            } else {
-
-                JOptionPane.showMessageDialog(
-                        null,
-                        "Petro solo pertenece a Colombia"
-                );
-
-            }
-
-        });
-
-        btnTrump.addActionListener(e -> {
-
-            String pais =
-                    selectorPais
-                            .getSelectedItem()
-                            .toString();
-
-            if(pais.equals("Estados Unidos")) {
-
-                presidenteSeleccionado =
-                        "Donald Trump";
-
-            } else {
-
-                JOptionPane.showMessageDialog(
-                        null,
-                        "Trump solo pertenece a Estados Unidos"
-                );
-
-            }
-
-        });
-
-        btnLula.addActionListener(e -> {
-
-            String pais =
-                    selectorPais
-                            .getSelectedItem()
-                            .toString();
-
-            if(pais.equals("Brasil")) {
-
-                presidenteSeleccionado =
-                        "Lula Da Silva";
-
-            } else {
-
-                JOptionPane.showMessageDialog(
-                        null,
-                        "Lula solo pertenece a Brasil"
-                );
-
-            }
-
-        });
-
-        btnBolivar.addActionListener(e -> {
-
-            String pais =
-                    selectorPais
-                            .getSelectedItem()
-                            .toString();
-
-            if(pais.equals("Colombia")) {
-
-                presidenteSeleccionado =
-                        "Simón Bolívar";
-
-            } else {
-
-                JOptionPane.showMessageDialog(
-                        null,
-                        "Bolívar no pertenece a este país"
-                );
-
-            }
-
-        });
+panelSeleccion.add(txtPresidente);
 
         JButton btnComenzar =
                 crearBotonJuego(
@@ -679,12 +495,10 @@ panelSuperior.setBorder(
         btnComenzar.addActionListener(e -> {
 
             String pais =
-                    selectorPais
-                            .getSelectedItem()
-                            .toString();
+        txtPais.getText();
 
-            String presidente =
-                    presidenteSeleccionado;
+String presidente =
+        txtPresidente.getText();
 
             setContentPane(panelJuego);
 
@@ -718,67 +532,6 @@ panelSuperior.setBorder(
         );
 
         setContentPane(panelMenu);
-
-    }
-
-    public void actualizarSeleccion() {
-
-        String pais =
-                selectorPais
-                        .getSelectedItem()
-                        .toString();
-
-        String info = "";
-
-        if(pais.equals("Colombia")) {
-
-            info =
-                    "<html>"
-                    + "Economía: Media<br>"
-                    + "Militar: Media<br>"
-                    + "Ambiente: Alto<br>"
-                    + "Dificultad: Difícil"
-                    + "</html>";
-
-        }
-
-        if(pais.equals("Estados Unidos")) {
-
-            info =
-                    "<html>"
-                    + "Economía: Muy Alta<br>"
-                    + "Militar: Muy Alto<br>"
-                    + "Ambiente: Medio<br>"
-                    + "Dificultad: Fácil"
-                    + "</html>";
-
-        }
-
-        if(pais.equals("Brasil")) {
-
-            info =
-                    "<html>"
-                    + "Economía: Alta<br>"
-                    + "Militar: Medio<br>"
-                    + "Ambiente: Muy Alto<br>"
-                    + "Dificultad: Media"
-                    + "</html>";
-
-        }
-
-        if(pais.equals("Japón")) {
-
-            info =
-                    "<html>"
-                    + "Economía: Muy Alta<br>"
-                    + "Militar: Bajo<br>"
-                    + "Ambiente: Alto<br>"
-                    + "Dificultad: Difícil"
-                    + "</html>";
-
-        }
-
-        lblInfoPais.setText(info);
 
     }
 
@@ -910,61 +663,6 @@ panelSuperior.setBorder(
                 BorderFactory.createLineBorder(
                         Color.CYAN,
                         2
-                )
-        );
-
-        return boton;
-
-    }
-
-    public JButton crearTarjetaPresidente(
-            String nombre,
-            String stats
-    ) {
-
-        JButton boton =
-                new JButton(
-                        "<html><center>"
-                        + "<h2>"
-                        + nombre
-                        + "</h2>"
-                        + "<br>"
-                        + stats.replace("\n","<br>")
-                        + "</center></html>"
-                );
-
-        boton.setFocusPainted(false);
-
-        boton.setBackground(
-                new Color(
-                        20,
-                        20,
-                        20
-                )
-        );
-
-        boton.setForeground(
-                Color.WHITE
-        );
-
-        boton.setFont(
-                new Font(
-                        "Arial",
-                        Font.BOLD,
-                        16
-                )
-        );
-
-        boton.setBorder(
-                BorderFactory.createLineBorder(
-                        Color.CYAN,
-                        3
-                )
-        );
-
-        boton.setCursor(
-                new Cursor(
-                        Cursor.HAND_CURSOR
                 )
         );
 
